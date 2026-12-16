@@ -6,4 +6,8 @@ export default defineConfig({
   server: {
     host: true,
   },
+  build: {
+    // Three.js é carregado sob demanda (dynamic import) apenas ao abrir o visualizador 3D
+    chunkSizeWarningLimit: 800,
+  },
 });

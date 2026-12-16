@@ -1,4 +1,6 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  RewriteRule ^(sobre|produtos|calculadora|diferenciais|contato)/?$ /index.html [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^(sobre|produtos|galeria|calculadora|calculadora-de-blocos|bloco-de-vedacao|bloco-estrutural|canaleta-de-concreto|diferenciais|faq|contato)/?$ /index.html [L]
 </IfModule>

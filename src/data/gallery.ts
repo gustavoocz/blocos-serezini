@@ -1,0 +1,112 @@
+import type { GalleryPhoto } from "../types";
+import { PRODUCT_PHOTOS } from "./catalog";
+import { FACTORY_PHOTOS } from "./site";
+
+export const GALLERY_PHOTOS: GalleryPhoto[] = [
+  {
+    src: FACTORY_PHOTOS.patio,
+    alt: "Pátio da Blocos Serezini com blocos de concreto organizados",
+    label: "Pátio de produção",
+    category: "Fábrica",
+    position: "center 72%",
+    featured: true,
+  },
+  {
+    src: FACTORY_PHOTOS.fachada,
+    alt: "Entrada da fábrica Blocos Serezini em Cachoeiro de Itapemirim",
+    label: "Fachada da fábrica",
+    category: "Endereço",
+    position: "center 55%",
+  },
+  {
+    src: FACTORY_PHOTOS.caminhao,
+    alt: "Caminhão carregado com blocos de concreto",
+    label: "Caminhão carregado",
+    category: "Entrega",
+    position: "center 58%",
+  },
+  {
+    src: PRODUCT_PHOTOS.vedacao9Close,
+    alt: "Close do bloco de vedação 9 cm",
+    label: "Vedação 9 cm",
+    category: "Produtos",
+    position: "center 52%",
+  },
+  {
+    src: PRODUCT_PHOTOS.vedacao9Chao,
+    alt: "Blocos de vedação 9 cm apoiados no chão",
+    label: "Vedação 9 cm no pátio",
+    category: "Produtos",
+    position: "center 50%",
+  },
+  {
+    src: PRODUCT_PHOTOS.vedacao14Close,
+    alt: "Close do bloco de vedação 14 cm",
+    label: "Vedação 14 cm",
+    category: "Produtos",
+    position: "center 60%",
+  },
+  {
+    src: PRODUCT_PHOTOS.vedacao14Chao,
+    alt: "Blocos de vedação 14 cm apoiados no chão",
+    label: "Vedação 14 cm no pátio",
+    category: "Produtos",
+    position: "center 50%",
+  },
+  {
+    src: PRODUCT_PHOTOS.vedacao19Close,
+    alt: "Close do bloco de vedação 19 cm",
+    label: "Vedação 19 cm",
+    category: "Produtos",
+    position: "center 60%",
+  },
+  {
+    src: PRODUCT_PHOTOS.vedacao19Chao,
+    alt: "Blocos de vedação 19 cm apoiados no chão",
+    label: "Vedação 19 cm no pátio",
+    category: "Produtos",
+    position: "center 50%",
+  },
+  {
+    src: PRODUCT_PHOTOS.estrutural12Close,
+    alt: "Close do bloco estrutural 12 cm",
+    label: "Estrutural 12 cm",
+    category: "Produtos",
+    position: "center 60%",
+  },
+  {
+    src: PRODUCT_PHOTOS.estrutural14Close,
+    alt: "Close do bloco estrutural 14 cm",
+    label: "Estrutural 14 cm",
+    category: "Produtos",
+    position: "center 60%",
+  },
+  {
+    src: PRODUCT_PHOTOS.estrutural19Close,
+    alt: "Close do bloco estrutural 19 cm",
+    label: "Estrutural 19 cm",
+    category: "Produtos",
+    position: "center 60%",
+  },
+  {
+    src: PRODUCT_PHOTOS.estrutural19Chao,
+    alt: "Blocos estruturais 19 cm apoiados no chão",
+    label: "Estrutural 19 cm no pátio",
+    category: "Produtos",
+    position: "center 50%",
+  },
+  {
+    src: PRODUCT_PHOTOS.canaleta14Close,
+    alt: "Close da canaleta 14 cm",
+    label: "Canaleta 14 cm",
+    category: "Produtos",
+    position: "center 65%",
+  },
+  {
+    src: PRODUCT_PHOTOS.canaleta19Close,
+    alt: "Close da canaleta 19 cm",
+    label: "Canaleta 19 cm",
+    category: "Produtos",
+    position: "center 65%",
+  },
+];
