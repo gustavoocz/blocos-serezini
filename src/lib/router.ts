@@ -1,4 +1,4 @@
-import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, ROUTE_META, SITE_URL } from "../data/site";
+import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, FACTORY_PHOTOS, ROUTE_META, SITE_URL } from "../data/site";
 import type { PageViewId, RouteMeta } from "../types";
 import { trackPageView } from "./analytics";
 
@@ -28,14 +28,20 @@ export function applyRouteSeoMeta(pathname: string): void {
   const description = meta?.description ?? DEFAULT_DESCRIPTION;
   const canonicalPath = meta?.canonicalPath ?? "/";
   const canonicalUrl = canonicalPath === "/" ? `${SITE_URL}/` : `${SITE_URL}${canonicalPath}`;
+  const ogImageUrl = `${SITE_URL}${meta?.ogImage ?? FACTORY_PHOTOS.patio}`;
+  const ogImageAlt =
+    meta?.ogImageAlt ?? "Pátio de produção da fábrica Blocos Serezini em Cachoeiro de Itapemirim - ES";
 
   document.title = title;
   setMetaContent('meta[name="description"]', description);
   setMetaContent('meta[property="og:title"]', title);
   setMetaContent('meta[property="og:description"]', description);
   setMetaContent('meta[property="og:url"]', canonicalUrl);
+  setMetaContent('meta[property="og:image"]', ogImageUrl);
+  setMetaContent('meta[property="og:image:alt"]', ogImageAlt);
   setMetaContent('meta[name="twitter:title"]', title);
   setMetaContent('meta[name="twitter:description"]', description);
+  setMetaContent('meta[name="twitter:image"]', ogImageUrl);
 
   const canonicalLink = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
   if (canonicalLink) {
@@ -44,8 +50,8 @@ export function applyRouteSeoMeta(pathname: string): void {
 }
 
 export type RouterTargets = {
-  pageContainers: NodeListOf<HTMLElement>;
-  form: HTMLFormElement | null;
+  mainContainer: HTMLElement | null;
+  ensurePageView: (pageView: PageViewId) => HTMLElement | null;
   isDesktopViewport: () => boolean;
   onRouteChange?: (pageView: PageViewId, pathname: string) => void;
 };
@@ -59,10 +65,15 @@ export function createRouter(targets: RouterTargets) {
       return false;
     }
 
-    targets.pageContainers.forEach((container) => {
-      const containerView = container.dataset.page as PageViewId | undefined;
-      container.classList.toggle("hidden", containerView !== meta.pageView);
-    });
+    const activeContainer = targets.ensurePageView(meta.pageView);
+    if (targets.mainContainer) {
+      targets.mainContainer.querySelectorAll<HTMLElement>(":scope > [data-page]").forEach((container) => {
+        const containerView = container.dataset.page as PageViewId | undefined;
+        container.classList.toggle("hidden", containerView !== meta.pageView);
+      });
+    } else if (activeContainer) {
+      activeContainer.classList.remove("hidden");
+    }
 
     applyRouteSeoMeta(normalizedPath);
     trackPageView(normalizedPath, document.title);
@@ -78,8 +89,9 @@ export function createRouter(targets: RouterTargets) {
       return false;
     }
 
+    const form = document.querySelector<HTMLFormElement>("#contact-form");
     const target =
-      meta.sectionId === "contato" && !targets.isDesktopViewport() ? targets.form ?? section : section;
+      meta.sectionId === "contato" && !targets.isDesktopViewport() ? form ?? section : section;
     target.scrollIntoView({ behavior, block: "start" });
     return true;
   }

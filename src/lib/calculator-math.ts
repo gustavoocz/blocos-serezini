@@ -35,6 +35,7 @@ export function calculateBlocks(
   rawWalls: RawWallInput[],
   rawWaste: number,
   canaletaLinearMeters = 0,
+  canaletaWidthCm = 14,
 ): CalculatorResult {
   const waste = clamp(rawWaste, 0, 30);
   const safeCanaletaMeters = Math.max(canaletaLinearMeters, 0);
@@ -78,6 +79,7 @@ export function calculateBlocks(
     quantity,
     canaletaMeters: safeCanaletaMeters,
     canaletas,
+    canaletaWidthCm: canaletaWidthCm === 19 ? 19 : 14,
   };
 }
 
@@ -91,7 +93,7 @@ export function buildCalculatorQuoteText(
     `• Produto escolhido: ${selection.label} (${selection.dimensions})`,
     `• Quantidade estimada: ${result.quantity.toLocaleString("pt-BR")} blocos`,
     result.canaletas > 0
-      ? `• Canaletas estimadas (${formatDecimal(result.canaletaMeters)} m lineares): ${result.canaletas.toLocaleString("pt-BR")} peças`
+      ? `• Canaleta ${result.canaletaWidthCm} cm (${result.canaletaWidthCm}×19×39 cm): ${result.canaletas.toLocaleString("pt-BR")} peças (${formatDecimal(result.canaletaMeters)} m lineares)`
       : "",
     `• Área líquida total: ${formatDecimal(result.netArea)} m² (base ${formatDecimal(BLOCKS_PER_SQUARE_METER)} blocos/m² + ${formatDecimal(result.waste)}% perda)`,
     "",

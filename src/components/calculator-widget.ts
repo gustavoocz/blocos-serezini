@@ -4,7 +4,6 @@ import { whatsappIcon } from "./icons";
 export function renderCalculatorWidget(instanceId: string, defaultOptionId = "vedacao-14"): string {
   const vedacaoOptions = CALCULATOR_QUOTE_OPTIONS.filter((o) => o.product === "Bloco de Vedação");
   const estruturalOptions = CALCULATOR_QUOTE_OPTIONS.filter((o) => o.product === "Bloco Estrutural");
-  const canaletaOptions = CALCULATOR_QUOTE_OPTIONS.filter((o) => o.product === "Canaleta");
 
   const renderOpt = (option: (typeof CALCULATOR_QUOTE_OPTIONS)[number]) => `
     <option
@@ -77,9 +76,6 @@ export function renderCalculatorWidget(instanceId: string, defaultOptionId = "ve
               <optgroup label="Bloco Estrutural">
                 ${estruturalOptions.map(renderOpt).join("")}
               </optgroup>
-              <optgroup label="Canaleta">
-                ${canaletaOptions.map(renderOpt).join("")}
-              </optgroup>
             </select>
           </div>
         </div>
@@ -90,7 +86,7 @@ export function renderCalculatorWidget(instanceId: string, defaultOptionId = "ve
             + Incluir estimativa de canaletas para cinta/verga (opcional)
           </summary>
           <div class="mt-3 flex flex-wrap items-end gap-3">
-            <div class="w-48">
+            <div class="w-40">
               <label class="field-label" for="${instanceId}-canaletas">Metros lineares</label>
               <div class="mt-1.5 flex overflow-hidden rounded-md border border-line-strong bg-white focus-within:border-accent focus-within:ring-3 focus-within:ring-accent/15">
                 <input
@@ -105,6 +101,18 @@ export function renderCalculatorWidget(instanceId: string, defaultOptionId = "ve
                 />
                 <span class="grid place-items-center border-l border-line px-3 text-xs font-bold text-ink-muted">m</span>
               </div>
+            </div>
+            <div class="w-36">
+              <label class="field-label" for="${instanceId}-canaleta-width">Largura</label>
+              <select
+                id="${instanceId}-canaleta-width"
+                name="canaletaWidth"
+                data-calc-canaleta-width
+                class="mt-1.5 w-full rounded-md border border-line-strong bg-white px-3 py-2 text-sm font-medium text-ink outline-none focus:border-accent focus:ring-3 focus:ring-accent/15"
+              >
+                <option value="14" selected>14 cm (14×19×39)</option>
+                <option value="19">19 cm (19×19×39)</option>
+              </select>
             </div>
             <button
               type="button"

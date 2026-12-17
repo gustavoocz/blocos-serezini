@@ -24,11 +24,56 @@ function escapeHtmlAttr(value) {
     .replaceAll(">", "&gt;");
 }
 
+function updateJsonLdForRoute(html, meta, siteUrl) {
+  const match = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  if (!match) {
+    return html;
+  }
+
+  const ld = JSON.parse(match[1]);
+  if (!Array.isArray(ld["@graph"])) {
+    return html;
+  }
+
+  const isHome = meta.canonicalPath === "/";
+  // Keep FAQPage only on the homepage where the FAQ visibly renders
+  let graph = isHome
+    ? ld["@graph"]
+    : ld["@graph"].filter((node) => node["@type"] !== "FAQPage");
+
+  // Add route-specific BreadcrumbList on dedicated subpages
+  if (!isHome && Array.isArray(meta.breadcrumbs) && meta.breadcrumbs.length > 0) {
+    graph = [
+      ...graph,
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${siteUrl}${meta.canonicalPath}#breadcrumb`,
+        itemListElement: meta.breadcrumbs.map((crumb, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: crumb.name,
+          item: crumb.path === "/" ? `${siteUrl}/` : `${siteUrl}${crumb.path}`,
+        })),
+      },
+    ];
+  }
+
+  const updated = JSON.stringify({ ...ld, "@graph": graph });
+  return html.replace(
+    /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
+    `<script type="application/ld+json">${updated}</script>`,
+  );
+}
+
 function applyMetaToHtml(template, meta, siteUrl, appHtml) {
-  const canonicalUrl =
-    meta.canonicalPath === "/" ? `${siteUrl}/` : `${siteUrl}${meta.canonicalPath}`;
+  const isHome = meta.canonicalPath === "/";
+  const canonicalUrl = isHome ? `${siteUrl}/` : `${siteUrl}${meta.canonicalPath}`;
+  const ogImageUrl = `${siteUrl}${meta.ogImage ?? "/photos/patio-fabrica.jpeg"}`;
+  const ogImageAlt =
+    meta.ogImageAlt ?? "Pátio de produção da fábrica Blocos Serezini em Cachoeiro de Itapemirim - ES";
   const safeTitle = escapeHtmlAttr(meta.title);
   const safeDesc = escapeHtmlAttr(meta.description);
+  const safeOgAlt = escapeHtmlAttr(ogImageAlt);
 
   let html = template;
   html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${meta.title}</title>`);
@@ -53,6 +98,14 @@ function applyMetaToHtml(template, meta, siteUrl, appHtml) {
     `<meta property="og:url" content="${canonicalUrl}" />`,
   );
   html = html.replace(
+    /<meta\s+property="og:image"\s+content="[^"]*"\s*\/>/,
+    `<meta property="og:image" content="${ogImageUrl}" />`,
+  );
+  html = html.replace(
+    /<meta\s+property="og:image:alt"[\s\S]*?\/>/,
+    `<meta property="og:image:alt" content="${safeOgAlt}" />`,
+  );
+  html = html.replace(
     /<meta\s+name="twitter:title"[\s\S]*?\/>/,
     `<meta name="twitter:title" content="${safeTitle}" />`,
   );
@@ -60,6 +113,17 @@ function applyMetaToHtml(template, meta, siteUrl, appHtml) {
     /<meta\s+name="twitter:description"[\s\S]*?\/>/,
     `<meta name="twitter:description" content="${safeDesc}" />`,
   );
+  html = html.replace(
+    /<meta\s+name="twitter:image"[\s\S]*?\/>/,
+    `<meta name="twitter:image" content="${ogImageUrl}" />`,
+  );
+
+  // Remove homepage Hero image preload on non-home subpages to avoid unused preload overhead
+  if (!isHome) {
+    html = html.replace(/\s*<link\s+rel="preload"\s+as="image"[\s\S]*?\/>\s*/g, "\n");
+  }
+
+  html = updateJsonLdForRoute(html, meta, siteUrl);
   html = html.replace('<div id="app"></div>', `<div id="app">${appHtml}</div>`);
   return html;
 }

@@ -8,6 +8,7 @@ import {
   CONTACT_ITEMS,
   DIFFERENTIALS,
   FACTORY_PHOTOS,
+  GOOGLE_MAPS_URL,
   WHATSAPP_DISPLAY,
 } from "../data/site";
 import { buildWhatsAppUrl } from "../lib/whatsapp";
@@ -369,25 +370,46 @@ export function renderHomeSections(): string {
         <div class="grid overflow-hidden rounded-lg border border-line bg-white shadow-[var(--shadow-card)] lg:grid-cols-[0.88fr_1.12fr]" data-reveal>
           <div class="flex flex-col justify-between bg-onyx p-6 text-white sm:p-8 lg:p-10">
             <div>
+              <div
+                data-factory-status
+                class="mb-4 hidden w-fit items-center gap-2 rounded-md border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-bold text-white"
+              >
+                <span data-factory-status-dot class="h-2 w-2 rounded-full bg-[#4ade80]" aria-hidden="true"></span>
+                <span data-factory-status-text></span>
+              </div>
               <h2 class="section-heading-on-dark">Peça seu orçamento direto no WhatsApp.</h2>
               <p class="section-lead-on-dark mt-4 text-base">
                 Preencha o produto, a quantidade e se prefere entrega em Cachoeiro ou retirada na fábrica. A mensagem já abre pronta.
               </p>
             </div>
 
-            <div class="mt-8 divide-y divide-white/15 border-y border-white/15">
-              ${CONTACT_ITEMS.map(
-                ({ label, value, href }) => `
-                  <div class="py-3.5">
-                    <p class="text-xs font-bold uppercase tracking-[0.1em] text-ink-muted-on-dark">${label}</p>
-                    ${
-                      href
-                        ? `<a href="${href}" target="_blank" rel="noreferrer" class="link-underline mt-1 inline-block text-base font-semibold text-white hover:text-white">${value}</a>`
-                        : `<p class="mt-1 text-base font-medium text-white">${value}</p>`
-                    }
-                  </div>
-                `,
-              ).join("")}
+            <div class="mt-8">
+              <div class="divide-y divide-white/15 border-y border-white/15">
+                ${CONTACT_ITEMS.map(
+                  ({ label, value, href }) => `
+                    <div class="py-3.5">
+                      <p class="text-xs font-bold uppercase tracking-[0.1em] text-ink-muted-on-dark">${label}</p>
+                      ${
+                        href
+                          ? `<a href="${href}" target="_blank" rel="noreferrer" class="link-underline mt-1 inline-block text-base font-semibold text-white hover:text-white">${value}</a>`
+                          : `<p class="mt-1 text-base font-medium text-white">${value}</p>`
+                      }
+                    </div>
+                  `,
+                ).join("")}
+              </div>
+
+              <a
+                href="${GOOGLE_MAPS_URL}"
+                target="_blank"
+                rel="noreferrer"
+                data-track-event="maps_click"
+                data-track-source="contact_card"
+                class="btn-outline-light mt-5 w-full justify-center px-4 py-3 text-xs sm:w-auto"
+              >
+                ${mapPinIcon("h-4 w-4 text-accent")}
+                <span>Traçar rota no Google Maps</span>
+              </a>
             </div>
           </div>
 
@@ -507,6 +529,10 @@ function renderProductCatalogRow(product: Product): string {
   const isFeatured = product.id === "02";
   const defaultVariantIndex = product.variants.length > 1 && product.modelKind !== "canaleta" ? 1 : 0;
   const defaultVariant = product.variants[defaultVariantIndex];
+  const yieldSummary =
+    product.modelKind === "canaleta"
+      ? "Rendimento: 2,5 peças/m linear"
+      : "Rendimento: 12,5 peças/m²";
 
   return `
     <article
@@ -590,7 +616,7 @@ function renderProductCatalogRow(product: Product): string {
             data-card-variant-hint
             class="mt-2.5 text-xs font-medium ${isFeatured ? "text-ink-muted-on-dark" : "text-ink-muted"}"
           >
-            ${defaultVariant.useHint} • Rendimento: 12,5 peças/m²
+            ${defaultVariant.useHint} • ${yieldSummary}
           </p>
         </div>
       </div>

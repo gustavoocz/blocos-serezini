@@ -50,10 +50,12 @@ export type GalleryPhoto = ProductPhoto & {
 
 export type MobileProductView = "photos" | "viewer";
 
+export type ViewerDisplayMode = "single" | "wall";
+
 export type ConcreteTextureKit = {
   map: THREE.CanvasTexture;
+  normalMap: THREE.DataTexture;
   roughnessMap: THREE.CanvasTexture;
-  bumpMap: THREE.CanvasTexture;
 };
 
 export type Highlight = {
@@ -79,6 +81,7 @@ export type CalculatorResult = {
   quantity: number;
   canaletaMeters: number;
   canaletas: number;
+  canaletaWidthCm: number;
 };
 
 export type CalculatorQuoteOption = {
@@ -104,10 +107,18 @@ export type NavItem = {
   label: string;
 };
 
+export type RouteBreadcrumb = {
+  name: string;
+  path: string;
+};
+
 export type RouteMeta = {
   sectionId: string;
   pageView: PageViewId;
   title: string;
   description: string;
   canonicalPath: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+  breadcrumbs?: RouteBreadcrumb[];
 };

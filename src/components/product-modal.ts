@@ -41,13 +41,54 @@ export function renderProductModal(): string {
                 </button>
               </div>
 
+              <div id="product-viewer-stage" class="relative overflow-hidden rounded-lg border border-white/10 bg-[radial-gradient(circle_at_50%_20%,_rgba(255,255,255,0.11),_transparent_56%),linear-gradient(180deg,#1a1d22_0%,#25282d_100%)]">
+                <div
+                  id="product-viewer"
+                  tabindex="0"
+                  role="img"
+                  aria-label="Visualização 3D interativa do bloco de concreto. Use o mouse, toque ou setas do teclado para girar."
+                  class="h-72 w-full sm:h-[28rem] lg:h-[26rem]"
+                ></div>
+
+                <div
+                  id="viewer-loading"
+                  class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2.5 bg-onyx-deep/85 text-xs font-semibold text-ink-muted-on-dark backdrop-blur-xs transition-opacity duration-200"
+                >
+                  <span class="h-6 w-6 animate-spin rounded-full border-2 border-white/25 border-t-accent" aria-hidden="true"></span>
+                  <span>Carregando modelo 3D…</span>
+                </div>
+              </div>
+
               <div
-                id="product-viewer"
-                tabindex="0"
-                role="img"
-                aria-label="Visualização 3D interativa do bloco de concreto. Use o mouse, toque ou setas do teclado para girar."
-                class="h-72 rounded-lg border border-white/10 bg-[radial-gradient(circle_at_top,_rgba(255,255,255,0.08),_transparent_45%),linear-gradient(180deg,#1b1e22_0%,#25282d_100%)] sm:h-[28rem] lg:h-[24rem]"
-              ></div>
+                id="viewer-controls"
+                class="mt-3 flex flex-wrap items-center justify-between gap-2"
+              >
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button
+                    type="button"
+                    id="viewer-mode-toggle"
+                    aria-pressed="false"
+                    class="inline-flex items-center gap-1.5 rounded-md border border-white/20 bg-white/5 px-3 py-1.5 text-xs font-bold text-white transition hover:border-white/50 hover:bg-white/10 aria-pressed:border-accent aria-pressed:bg-accent"
+                  >
+                    Ver na parede
+                  </button>
+                  <button
+                    type="button"
+                    id="viewer-dimensions-toggle"
+                    aria-pressed="true"
+                    class="inline-flex items-center gap-1.5 rounded-md border border-white/20 bg-white/5 px-3 py-1.5 text-xs font-bold text-white transition hover:border-white/50 hover:bg-white/10 aria-pressed:border-white/45 aria-pressed:bg-white/15"
+                  >
+                    Medidas
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  id="viewer-reset"
+                  class="inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-transparent px-3 py-1.5 text-xs font-bold text-ink-muted-on-dark transition hover:border-white/45 hover:text-white"
+                >
+                  Centralizar
+                </button>
+              </div>
               <div id="modal-mobile-photos" class="hidden lg:hidden"></div>
 
               <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
@@ -70,7 +111,7 @@ export function renderProductModal(): string {
                 <h3 id="modal-mobile-title" class="mt-1 font-display text-2xl font-extrabold tracking-[-0.02em] text-ink"></h3>
               </div>
 
-              <p id="modal-description" class="text-sm leading-6 text-ink-muted sm:text-base"></p>
+              <p id="modal-description" class="text-sm leading-6 text-ink-muted sm:text-base lg:pr-12"></p>
 
               <div class="mt-5 pb-4 lg:mt-6 lg:pb-0">
                 <p class="text-xs font-bold uppercase tracking-[0.1em] text-ink">Escolha a largura</p>
@@ -127,13 +168,34 @@ export function renderVariantPhotos(photos: ProductPhoto[], layout: "mobile" | "
           .map(
             (photo) => `
               <figure class="${figureClass}">
-                ${renderPicture({
-                  src: photo.src,
-                  alt: photo.alt,
-                  className: imageClass,
-                  sizes: isMobile ? "92vw" : "(min-width: 1024px) 220px, 45vw",
-                  position: photo.position,
-                })}
+                <button
+                  type="button"
+                  data-lightbox-trigger
+                  data-lightbox-group="modal-product-${layout}"
+                  data-lightbox-src="${photo.src}"
+                  data-lightbox-alt="${photo.alt}"
+                  data-lightbox-label="${photo.label}"
+                  data-lightbox-category="Foto real"
+                  aria-label="Ampliar foto: ${photo.alt}"
+                  class="group relative block w-full cursor-zoom-in overflow-hidden text-left"
+                >
+                  ${renderPicture({
+                    src: photo.src,
+                    alt: photo.alt,
+                    className: `${imageClass} transition-transform duration-300 group-hover:scale-[1.03]`,
+                    sizes: isMobile ? "92vw" : "(min-width: 1024px) 220px, 45vw",
+                    position: photo.position,
+                  })}
+                  <span
+                    aria-hidden="true"
+                    class="pointer-events-none absolute right-2 bottom-2 inline-flex h-7 w-7 items-center justify-center rounded bg-onyx-deep/75 text-white opacity-85 transition group-hover:bg-accent group-hover:opacity-100"
+                  >
+                    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <circle cx="11" cy="11" r="7" />
+                      <path stroke-linecap="round" d="m20 20-3.5-3.5M11 8v6M8 11h6" />
+                    </svg>
+                  </span>
+                </button>
                 <figcaption class="${captionClass}">${photo.label}</figcaption>
               </figure>
             `,

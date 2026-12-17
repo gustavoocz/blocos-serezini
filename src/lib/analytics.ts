@@ -8,6 +8,8 @@ export type AnalyticsEventName =
   | "product_modal_open"
   | "product_variant_select"
   | "product_3d_open"
+  | "product_3d_mode_toggle"
+  | "lightbox_open"
   | "quote_form_submit"
   | "faq_toggle"
   | "maps_click"

@@ -1,117 +1,40 @@
 export type ResponsiveImageEntry = {
   fallback: string;
+  webp480: string;
   webp800: string;
   webp1400: string;
   width: number;
   height: number;
 };
 
+function makeImageEntry(fallback: string, width: number, height: number): ResponsiveImageEntry {
+  const base = fallback.replace(/\.jpeg$/i, "");
+  return {
+    fallback,
+    webp480: `${base}-480.webp`,
+    webp800: `${base}-800.webp`,
+    webp1400: `${base}-1400.webp`,
+    width,
+    height,
+  };
+}
+
 export const IMAGE_MANIFEST: Record<string, ResponsiveImageEntry> = {
-  "/photos/patio-fabrica.jpeg": {
-    fallback: "/photos/patio-fabrica.jpeg",
-    webp800: "/photos/patio-fabrica-800.webp",
-    webp1400: "/photos/patio-fabrica-1400.webp",
-    width: 1200,
-    height: 1600,
-  },
-  "/photos/fachada-fabrica.jpeg": {
-    fallback: "/photos/fachada-fabrica.jpeg",
-    webp800: "/photos/fachada-fabrica-800.webp",
-    webp1400: "/photos/fachada-fabrica-1400.webp",
-    width: 1400,
-    height: 1050,
-  },
-  "/photos/caminhao-entrega.jpeg": {
-    fallback: "/photos/caminhao-entrega.jpeg",
-    webp800: "/photos/caminhao-entrega-800.webp",
-    webp1400: "/photos/caminhao-entrega-1400.webp",
-    width: 900,
-    height: 1600,
-  },
-  "/photos/products/bloco-vedacao-9-close.jpeg": {
-    fallback: "/photos/products/bloco-vedacao-9-close.jpeg",
-    webp800: "/photos/products/bloco-vedacao-9-close-800.webp",
-    webp1400: "/photos/products/bloco-vedacao-9-close-1400.webp",
-    width: 960,
-    height: 1280,
-  },
-  "/photos/products/bloco-vedacao-9-chao.jpeg": {
-    fallback: "/photos/products/bloco-vedacao-9-chao.jpeg",
-    webp800: "/photos/products/bloco-vedacao-9-chao-800.webp",
-    webp1400: "/photos/products/bloco-vedacao-9-chao-1400.webp",
-    width: 960,
-    height: 1280,
-  },
-  "/photos/products/bloco-vedacao-14-close.jpeg": {
-    fallback: "/photos/products/bloco-vedacao-14-close.jpeg",
-    webp800: "/photos/products/bloco-vedacao-14-close-800.webp",
-    webp1400: "/photos/products/bloco-vedacao-14-close-1400.webp",
-    width: 960,
-    height: 1280,
-  },
-  "/photos/products/bloco-vedacao-14-chao.jpeg": {
-    fallback: "/photos/products/bloco-vedacao-14-chao.jpeg",
-    webp800: "/photos/products/bloco-vedacao-14-chao-800.webp",
-    webp1400: "/photos/products/bloco-vedacao-14-chao-1400.webp",
-    width: 960,
-    height: 1280,
-  },
-  "/photos/products/bloco-vedacao-19-close.jpeg": {
-    fallback: "/photos/products/bloco-vedacao-19-close.jpeg",
-    webp800: "/photos/products/bloco-vedacao-19-close-800.webp",
-    webp1400: "/photos/products/bloco-vedacao-19-close-1400.webp",
-    width: 960,
-    height: 1280,
-  },
-  "/photos/products/bloco-vedacao-19-chao.jpeg": {
-    fallback: "/photos/products/bloco-vedacao-19-chao.jpeg",
-    webp800: "/photos/products/bloco-vedacao-19-chao-800.webp",
-    webp1400: "/photos/products/bloco-vedacao-19-chao-1400.webp",
-    width: 960,
-    height: 1280,
-  },
-  "/photos/products/bloco-estrutural-12-close.jpeg": {
-    fallback: "/photos/products/bloco-estrutural-12-close.jpeg",
-    webp800: "/photos/products/bloco-estrutural-12-close-800.webp",
-    webp1400: "/photos/products/bloco-estrutural-12-close-1400.webp",
-    width: 1200,
-    height: 1600,
-  },
-  "/photos/products/bloco-estrutural-14-close.jpeg": {
-    fallback: "/photos/products/bloco-estrutural-14-close.jpeg",
-    webp800: "/photos/products/bloco-estrutural-14-close-800.webp",
-    webp1400: "/photos/products/bloco-estrutural-14-close-1400.webp",
-    width: 960,
-    height: 1280,
-  },
-  "/photos/products/bloco-estrutural-19-close.jpeg": {
-    fallback: "/photos/products/bloco-estrutural-19-close.jpeg",
-    webp800: "/photos/products/bloco-estrutural-19-close-800.webp",
-    webp1400: "/photos/products/bloco-estrutural-19-close-1400.webp",
-    width: 1200,
-    height: 1600,
-  },
-  "/photos/products/bloco-estrutural-19-chao.jpeg": {
-    fallback: "/photos/products/bloco-estrutural-19-chao.jpeg",
-    webp800: "/photos/products/bloco-estrutural-19-chao-800.webp",
-    webp1400: "/photos/products/bloco-estrutural-19-chao-1400.webp",
-    width: 1200,
-    height: 1600,
-  },
-  "/photos/products/canaleta-14-close.jpeg": {
-    fallback: "/photos/products/canaleta-14-close.jpeg",
-    webp800: "/photos/products/canaleta-14-close-800.webp",
-    webp1400: "/photos/products/canaleta-14-close-1400.webp",
-    width: 960,
-    height: 1280,
-  },
-  "/photos/products/canaleta-19-close.jpeg": {
-    fallback: "/photos/products/canaleta-19-close.jpeg",
-    webp800: "/photos/products/canaleta-19-close-800.webp",
-    webp1400: "/photos/products/canaleta-19-close-1400.webp",
-    width: 960,
-    height: 1280,
-  },
+  "/photos/patio-fabrica.jpeg": makeImageEntry("/photos/patio-fabrica.jpeg", 1200, 1600),
+  "/photos/fachada-fabrica.jpeg": makeImageEntry("/photos/fachada-fabrica.jpeg", 1400, 1050),
+  "/photos/caminhao-entrega.jpeg": makeImageEntry("/photos/caminhao-entrega.jpeg", 900, 1600),
+  "/photos/products/bloco-vedacao-9-close.jpeg": makeImageEntry("/photos/products/bloco-vedacao-9-close.jpeg", 960, 1280),
+  "/photos/products/bloco-vedacao-9-chao.jpeg": makeImageEntry("/photos/products/bloco-vedacao-9-chao.jpeg", 960, 1280),
+  "/photos/products/bloco-vedacao-14-close.jpeg": makeImageEntry("/photos/products/bloco-vedacao-14-close.jpeg", 960, 1280),
+  "/photos/products/bloco-vedacao-14-chao.jpeg": makeImageEntry("/photos/products/bloco-vedacao-14-chao.jpeg", 960, 1280),
+  "/photos/products/bloco-vedacao-19-close.jpeg": makeImageEntry("/photos/products/bloco-vedacao-19-close.jpeg", 960, 1280),
+  "/photos/products/bloco-vedacao-19-chao.jpeg": makeImageEntry("/photos/products/bloco-vedacao-19-chao.jpeg", 960, 1280),
+  "/photos/products/bloco-estrutural-12-close.jpeg": makeImageEntry("/photos/products/bloco-estrutural-12-close.jpeg", 1200, 1600),
+  "/photos/products/bloco-estrutural-14-close.jpeg": makeImageEntry("/photos/products/bloco-estrutural-14-close.jpeg", 960, 1280),
+  "/photos/products/bloco-estrutural-19-close.jpeg": makeImageEntry("/photos/products/bloco-estrutural-19-close.jpeg", 1200, 1600),
+  "/photos/products/bloco-estrutural-19-chao.jpeg": makeImageEntry("/photos/products/bloco-estrutural-19-chao.jpeg", 1200, 1600),
+  "/photos/products/canaleta-14-close.jpeg": makeImageEntry("/photos/products/canaleta-14-close.jpeg", 960, 1280),
+  "/photos/products/canaleta-19-close.jpeg": makeImageEntry("/photos/products/canaleta-19-close.jpeg", 960, 1280),
 };
 
 export type PictureOptions = {
@@ -138,7 +61,7 @@ export function renderPicture(options: PictureOptions): string {
     <picture>
       <source
         type="image/webp"
-        srcset="${entry.webp800} 800w, ${entry.webp1400} ${entry.width}w"
+        srcset="${entry.webp480} 480w, ${entry.webp800} 800w, ${entry.webp1400} ${entry.width}w"
         sizes="${options.sizes}"
       />
       <img

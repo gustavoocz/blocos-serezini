@@ -4,7 +4,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "Qual a quantidade mínima de blocos para entrega na obra?",
     answer:
-      "Atendemos desde pequenas reformas até grandes empreendimentos. Para entregas com caminhão da fábrica em Cachoeiro de Itapemirim, a quantidade mínima ou o frete varia conforme o bairro. Você também pode retirar qualquer quantidade diretamente no pátio da fábrica.",
+      "Atendemos qualquer quantidade, desde pequenas reformas até grandes obras. Para retirada direta no pátio da fábrica não há pedido mínimo. Já para entregas com o caminhão em Cachoeiro de Itapemirim, pedidos abaixo de 100 blocos não saem em viagem exclusiva, mas encaixamos sempre que houver outra entrega na mesma rota — consulte pelo WhatsApp para combinarmos o melhor jeito.",
   },
   {
     question: "Quais regiões vocês atendem para entrega?",

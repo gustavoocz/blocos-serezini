@@ -168,6 +168,12 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     description:
       "Fotos reais do pátio de produção, fachada, entregas e blocos de vedação, estruturais e canaletas da Blocos Serezini em Cachoeiro de Itapemirim - ES.",
     canonicalPath: "/galeria",
+    ogImage: "/photos/fachada-fabrica.jpeg",
+    ogImageAlt: "Fachada e pátio da fábrica Blocos Serezini em Cachoeiro de Itapemirim - ES",
+    breadcrumbs: [
+      { name: "Início", path: "/" },
+      { name: "Galeria", path: "/galeria" },
+    ],
   },
   "/calculadora-de-blocos": {
     sectionId: "pagina-calculadora",
@@ -176,6 +182,12 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     description:
       "Calcule quantos blocos de concreto 39x19 cm e canaletas você precisa na sua obra, com desconto rápido de portas e janelas, margem de perda e envio direto no WhatsApp.",
     canonicalPath: "/calculadora-de-blocos",
+    ogImage: "/photos/patio-fabrica.jpeg",
+    ogImageAlt: "Calculadora online de blocos de concreto 39x19 cm da Blocos Serezini",
+    breadcrumbs: [
+      { name: "Início", path: "/" },
+      { name: "Calculadora de Blocos", path: "/calculadora-de-blocos" },
+    ],
   },
   "/bloco-de-vedacao": {
     sectionId: "pagina-vedacao",
@@ -184,6 +196,13 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     description:
       "Bloco de concreto de vedação nas medidas 9x19x39, 14x19x39 e 19x19x39 cm direto da fábrica em Cachoeiro de Itapemirim - ES. Fotos reais, modelo 3D e orçamento no WhatsApp.",
     canonicalPath: "/bloco-de-vedacao",
+    ogImage: "/photos/products/bloco-vedacao-14-close.jpeg",
+    ogImageAlt: "Bloco de concreto de vedação 14x19x39 cm fabricado pela Blocos Serezini",
+    breadcrumbs: [
+      { name: "Início", path: "/" },
+      { name: "Produtos", path: "/produtos" },
+      { name: "Bloco de Vedação", path: "/bloco-de-vedacao" },
+    ],
   },
   "/bloco-estrutural": {
     sectionId: "pagina-estrutural",
@@ -192,6 +211,13 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     description:
       "Bloco de concreto estrutural nas medidas 12x19x39, 14x19x39 e 19x19x39 cm direto da fábrica Blocos Serezini em Cachoeiro de Itapemirim - ES. Veja em 3D e peça orçamento.",
     canonicalPath: "/bloco-estrutural",
+    ogImage: "/photos/products/bloco-estrutural-19-close.jpeg",
+    ogImageAlt: "Bloco de concreto estrutural 19x19x39 cm fabricado pela Blocos Serezini",
+    breadcrumbs: [
+      { name: "Início", path: "/" },
+      { name: "Produtos", path: "/produtos" },
+      { name: "Bloco Estrutural", path: "/bloco-estrutural" },
+    ],
   },
   "/canaleta-de-concreto": {
     sectionId: "pagina-canaleta",
@@ -200,6 +226,13 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     description:
       "Canaleta de concreto em U (14x19x39 e 19x19x39 cm) para cintas, vergas e contravergas direto da fábrica em Cachoeiro de Itapemirim - ES. Fotos reais, 3D e orçamento rápido.",
     canonicalPath: "/canaleta-de-concreto",
+    ogImage: "/photos/products/canaleta-19-close.jpeg",
+    ogImageAlt: "Canaleta de concreto em U 19x19x39 cm fabricada pela Blocos Serezini",
+    breadcrumbs: [
+      { name: "Início", path: "/" },
+      { name: "Produtos", path: "/produtos" },
+      { name: "Canaleta de Concreto", path: "/canaleta-de-concreto" },
+    ],
   },
 };
 
