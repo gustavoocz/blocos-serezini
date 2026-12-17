@@ -561,16 +561,20 @@ function buildSingleDimensions(
   const lineMat = new THREE.LineBasicMaterial({
     color: 0xe2e6ec,
     transparent: true,
-    opacity: 0.72,
+    opacity: 0.78,
+    depthTest: false,
+    depthWrite: false,
   });
   const accentLineMat = new THREE.LineBasicMaterial({
     color: 0xd11e1e,
     transparent: true,
     opacity: 0.95,
+    depthTest: false,
+    depthWrite: false,
   });
 
-  // Length (39 cm) along front-bottom edge
-  const lenY = -hy - 0.04;
+  // Length (39 cm) along front-bottom edge (slightly above studio floor plane)
+  const lenY = -hy + 0.02;
   const lenZ = hz + offset;
   group.add(
     createDimensionLine(
@@ -636,14 +640,16 @@ function buildWallDimensions(
   const lineMat = new THREE.LineBasicMaterial({
     color: 0xe2e6ec,
     transparent: true,
-    opacity: 0.72,
+    opacity: 0.78,
+    depthTest: false,
+    depthWrite: false,
   });
 
   group.add(
     createDimensionLine(
       THREE,
-      new THREE.Vector3(-hx, groundY, hz + 0.45),
-      new THREE.Vector3(hx, groundY, hz + 0.45),
+      new THREE.Vector3(-hx, groundY + 0.03, hz + 0.45),
+      new THREE.Vector3(hx, groundY + 0.03, hz + 0.45),
       new THREE.Vector3(0, 0, 0.1),
       lineMat,
     ),
@@ -690,7 +696,9 @@ function createDimensionLine(
   ];
   const geo = new THREE.BufferGeometry();
   geo.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
-  return new THREE.LineSegments(geo, material);
+  const segments = new THREE.LineSegments(geo, material);
+  segments.renderOrder = 15;
+  return segments;
 }
 
 function createDimensionBadge(
