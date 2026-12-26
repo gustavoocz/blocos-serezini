@@ -234,6 +234,20 @@
         ]
       }
     </script>
+    <!-- Google tag (gtag.js) — ativo apenas em produção (ignora localhost) -->
+    <script id="bs-ga4-script" async src="https://www.googletagmanager.com/gtag/js?id=G-NCQ986NXLS"></script>
+    <script>
+      (function () {
+        if (/^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname)) return;
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+          window.dataLayer.push(arguments);
+        }
+        window.gtag = gtag;
+        gtag("js", new Date());
+        gtag("config", "G-NCQ986NXLS", { send_page_view: false });
+      })();
+    </script>
     <script type="module" src="/src/main.ts"></script>
   </head>
   <body class="bg-surface text-ink antialiased">

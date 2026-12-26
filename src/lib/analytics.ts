@@ -16,15 +16,33 @@ export type AnalyticsEventName =
   | "google_review_click"
   | "instagram_click";
 
+type FbqFunction = ((...args: unknown[]) => void) & {
+  callMethod?: (...args: unknown[]) => void;
+  queue?: unknown[][];
+  push?: FbqFunction;
+  loaded?: boolean;
+  version?: string;
+};
+
 declare global {
   interface Window {
-    dataLayer?: Array<Record<string, unknown>>;
+    dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
-    fbq?: (...args: unknown[]) => void;
+    fbq?: FbqFunction;
+    _fbq?: FbqFunction;
   }
 }
 
+const DEFAULT_GA4_ID = "G-NCQ986NXLS";
+
 let initialized = false;
+
+function isLocalHostname(): boolean {
+  if (typeof window === "undefined") {
+    return true;
+  }
+  return /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname);
+}
 
 function readEnv(key: "VITE_GA4_ID" | "VITE_GTM_ID" | "VITE_META_PIXEL_ID"): string {
   const value = import.meta.env[key];
@@ -44,7 +62,7 @@ function injectScript(src: string, id: string): void {
 }
 
 export function initAnalytics(): void {
-  if (initialized || typeof window === "undefined") {
+  if (initialized || typeof window === "undefined" || isLocalHostname()) {
     return;
   }
 
@@ -52,7 +70,7 @@ export function initAnalytics(): void {
   window.dataLayer = window.dataLayer ?? [];
 
   const gtmId = readEnv("VITE_GTM_ID");
-  const ga4Id = readEnv("VITE_GA4_ID");
+  const ga4Id = readEnv("VITE_GA4_ID") || DEFAULT_GA4_ID;
   const metaPixelId = readEnv("VITE_META_PIXEL_ID");
 
   if (gtmId) {
@@ -63,9 +81,11 @@ export function initAnalytics(): void {
     injectScript(`https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtmId)}`, "bs-gtm-script");
   }
 
-  if (ga4Id && !gtmId) {
-    window.gtag = function gtag(...args: unknown[]) {
-      window.dataLayer?.push({ args });
+  // Only initialize GA4 dynamically if not already configured in index.html
+  if (ga4Id && !gtmId && typeof window.gtag !== "function") {
+    window.gtag = function gtag() {
+      // eslint-disable-next-line prefer-rest-params
+      window.dataLayer?.push(arguments);
     };
     injectScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4Id)}`, "bs-ga4-script");
     window.gtag("js", new Date());
@@ -73,11 +93,19 @@ export function initAnalytics(): void {
   }
 
   if (metaPixelId && !gtmId) {
-    const fbqQueue: Array<unknown[]> = [];
-    const fbqFn = (...args: unknown[]) => {
-      fbqQueue.push(args);
+    const fbqStub: FbqFunction = function fbq(...args: unknown[]) {
+      if (fbqStub.callMethod) {
+        fbqStub.callMethod(...args);
+      } else {
+        fbqStub.queue?.push(args);
+      }
     };
-    window.fbq = fbqFn;
+    fbqStub.queue = [];
+    fbqStub.loaded = true;
+    fbqStub.version = "2.0";
+    fbqStub.push = fbqStub;
+    window.fbq = fbqStub;
+    window._fbq = fbqStub;
     injectScript("https://connect.facebook.net/en_US/fbevents.js", "bs-meta-pixel-script");
     window.fbq("init", metaPixelId);
     window.fbq("track", "PageView");
@@ -93,14 +121,14 @@ export function trackEvent(eventName: AnalyticsEventName, params: EventParams = 
     Object.entries(params).filter(([, value]) => value !== undefined),
   );
 
-  window.dataLayer = window.dataLayer ?? [];
-  window.dataLayer.push({
-    event: eventName,
-    ...cleanParams,
-  });
-
   if (typeof window.gtag === "function") {
     window.gtag("event", eventName, cleanParams);
+  } else {
+    window.dataLayer = window.dataLayer ?? [];
+    window.dataLayer.push({
+      event: eventName,
+      ...cleanParams,
+    });
   }
 
   if (typeof window.fbq === "function") {
@@ -118,6 +146,7 @@ export function trackPageView(pathname: string, title: string): void {
   trackEvent("page_view", {
     page_path: pathname,
     page_title: title,
+    page_location: typeof window !== "undefined" ? window.location.href : undefined,
   });
 }
 
