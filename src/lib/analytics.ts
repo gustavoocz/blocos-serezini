@@ -89,7 +89,7 @@ export function initAnalytics(): void {
     };
     injectScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4Id)}`, "bs-ga4-script");
     window.gtag("js", new Date());
-    window.gtag("config", ga4Id, { send_page_view: false });
+    window.gtag("config", ga4Id);
   }
 
   if (metaPixelId && !gtmId) {
@@ -143,6 +143,11 @@ export function trackEvent(eventName: AnalyticsEventName, params: EventParams = 
 }
 
 export function trackPageView(pathname: string, title: string): void {
+  // When gtag.js is active directly, GA4 Enhanced Measurement already tracks initial load + history pushState/popstate page_views (avoiding 2x counting).
+  if (typeof window !== "undefined" && typeof window.gtag === "function") {
+    return;
+  }
+
   trackEvent("page_view", {
     page_path: pathname,
     page_title: title,

@@ -99,6 +99,9 @@ export function createRouter(targets: RouterTargets) {
   function navigateToRoute(pathname: string, behavior: ScrollBehavior = "smooth"): void {
     const normalizedPath = normalizeRoutePath(pathname);
 
+    // Update <title> and canonical BEFORE pushState so GA4 Enhanced Measurement captures the new page title
+    applyRouteSeoMeta(normalizedPath);
+
     if (normalizeRoutePath(window.location.pathname) !== normalizedPath) {
       window.history.pushState({}, "", normalizedPath);
     }
